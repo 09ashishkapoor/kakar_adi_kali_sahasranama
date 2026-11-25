@@ -31,15 +31,15 @@ crawlable URL for 1,000 names — the exact failure this project must avoid).
 /names/                    hub — 10 ranges, contents list
 /names/1-100/ … /names/901-1000/     range index, 100 rows each
 /names/0001-krim/ …        one page per position (1,000)
-/about/  /sources/  /privacy/  /colophon/
+/about/  /sources/  /privacy/  /colophon/  /changelog/
 /404.html
 /sitemap.xml  /robots.txt  /llms.txt
 /search-index.json         generated, immutable-cached
 ```
 
 **Why position pages.** The text has 1,000 positions, and the owner wants a page
-for each one. Grouping by title was unsafe: of the 32 repeated English titles,
-4 have a different Sanskrit form and 23 a different meaning; only 5 are exact
+for each one. Grouping by title was unsafe: of the 31 repeated English titles,
+4 have a different Sanskrit form and 22 a different meaning; 5 are exact
 duplicates. A title-keyed page keeps the first form and meaning and merely lists
 the other positions, which drops or misrepresents source content.
 
@@ -205,7 +205,7 @@ not an aspiration.
 ```bash
 npm install
 npm run dev      # dev server with hot reload
-npm run build    # parses output_names/ → dist/, 1,023 pages in ~5–10 s
+npm run build    # parses output_names/ → dist/, 1,024 pages in ~5–10 s
 npm run preview  # serves dist/
 npm run check    # build + scripts/check-links.mjs
 ```

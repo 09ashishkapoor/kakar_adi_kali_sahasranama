@@ -27,7 +27,7 @@ elaboration.
 
 Live at [kakaradikalisahasranama.com](https://kakaradikalisahasranama.com);
 `www` 301s to the apex and HSTS is enabled. `npm run dev` serves it locally;
-`npm run build` produces 1,023 static pages in `dist/`; `npm run check` verifies
+`npm run build` produces 1,024 static pages in `dist/`; `npm run check` verifies
 the JSON snapshot, links and file types. The deploy is Git integration: a push
 to `main` builds `dist/`, and publishing still needs the owner's approval each
 time.
