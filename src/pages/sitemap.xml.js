@@ -1,5 +1,5 @@
 import { getContent } from '../lib/names.js';
-import { SITE_URL } from '../lib/site.js';
+import { SITE_URL, CONTENT_UPDATED } from '../lib/site.js';
 
 export function GET() {
 	const { pages, ranges } = getContent();
@@ -17,7 +17,7 @@ export function GET() {
 ${urls
 	.map(
 		({ loc, priority }) =>
-			`	<url><loc>${loc}</loc><changefreq>monthly</changefreq><priority>${priority}</priority></url>`,
+			`	<url><loc>${loc}</loc><lastmod>${CONTENT_UPDATED}</lastmod><changefreq>monthly</changefreq><priority>${priority}</priority></url>`,
 	)
 	.join('\n')}
 </urlset>

@@ -3,7 +3,7 @@
 Project instructions for AI coding agents. Loaded automatically at the start of
 every session. Keep it accurate, short, and free of private data.
 
-**Last updated:** 2026-11-25
+**Last updated:** 2026-12-02
 
 ---
 
@@ -205,6 +205,7 @@ Append-only, newest last. Never rewrite past entries.
 | 2026-11-25 | The manuscript is the corrected 1,000-name list: eight boundary corrections — three merges, three splits, one re-division, one spelling fix | Owner corrected the source list. 693 pages stay byte-identical and 307 renumber, so old URLs answer with 301s. The corrected corpus had drifted in two house conventions — a positional intro sentence and a rewritten "Also spelled" closing line — both reverted on all 1,000 entries |
 | 2026-11-25 | The three Kauśikī positions (939, 972, 986) get three distinct readings | The corrected source list repeated one gloss for all three, producing identical pages. Owner: they are three different names. Now the Kuśika lineage, the owl's night vigil and the emergence from the sheath, one per position |
 | 2026-11-25 | A public `/changelog/` page records every correction, linked in the footer | Owner: corrections made in time should be visible, not hidden. It lists the eight name corrections with before/after links, the 307 redirects, the Kauśikī split and the second edition. The internal decision log stays separate |
+| 2026-12-02 | `sitemap.xml` emits `<lastmod>` on every URL, from one `CONTENT_UPDATED` constant in `src/lib/site.js` | 129 URLs sat at "Discovered – currently not indexed"; `<lastmod>` is the only sitemap hint Google says it uses. Bump the constant when content changes — never emit build time, or Google learns to distrust it |
 
 ## 8. How to maintain this file
 

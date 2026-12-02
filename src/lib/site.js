@@ -4,6 +4,13 @@
  */
 export const SITE_URL = (process.env.SITE_URL || 'https://kakaradikalisahasranama.com').replace(/\/+$/, '');
 
+/**
+ * Date the site's content last changed — the second edition of 25 November 2026.
+ * Bump this whenever the manuscript, the guide copy or the PDF edition changes:
+ * sitemap.xml emits it as <lastmod>, the only sitemap hint Google says it uses.
+ */
+export const CONTENT_UPDATED = '2026-11-25';
+
 export const SITE_NAME = 'Kakar Adi Kali Sahasranama';
 export const SITE_DEV = 'ककार आदि काली सहस्रनाम';
 export const SITE_LATIN = 'Kakar Adi Kali';
