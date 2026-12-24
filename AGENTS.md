@@ -126,7 +126,7 @@ Every `TBD` must be replaced only with a verified fact.
 
 | Item | Value |
 |---|---|
-| Stack | Astro 6.4.8, static output, hand-written CSS, no UI framework, no client framework |
+| Stack | Astro 7.5.3, static output, hand-written CSS, no UI framework, no client framework |
 | Build | `npm run build` → `dist/`; 1,024 pages (1,023 routes + `404.html`) in ~5–10 s |
 | Output directory | `dist/` — git-ignored and uploaded, never committed; never the repository root |
 | Data | `src/data/names.json` — 1,000 entries, committed; regenerate with `npm run data:build` after manuscript edits |
@@ -206,6 +206,7 @@ Append-only, newest last. Never rewrite past entries.
 | 2026-11-25 | The three Kauśikī positions (939, 972, 986) get three distinct readings | The corrected source list repeated one gloss for all three, producing identical pages. Owner: they are three different names. Now the Kuśika lineage, the owl's night vigil and the emergence from the sheath, one per position |
 | 2026-11-25 | A public `/changelog/` page records every correction, linked in the footer | Owner: corrections made in time should be visible, not hidden. It lists the eight name corrections with before/after links, the 307 redirects, the Kauśikī split and the second edition. The internal decision log stays separate |
 | 2026-12-02 | `sitemap.xml` emits `<lastmod>` on every URL, from one `CONTENT_UPDATED` constant in `src/lib/site.js` | 129 URLs sat at "Discovered – currently not indexed"; `<lastmod>` is the only sitemap hint Google says it uses. Bump the constant when content changes — never emit build time, or Google learns to distrust it |
+| 2026-12-23 | Astro 7, with `compressHTML: true`, an explicit `cssTarget`, and Node pinned in `.node-version` | Clears the critical Astro advisory. Astro 7 needs Node 22.23.4 or newer, and its defaults drop spaces between inline elements and strip vendor prefixes. Output was compared with the Astro 6 build and matches |
 
 ## 8. How to maintain this file
 

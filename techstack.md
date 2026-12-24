@@ -9,14 +9,14 @@ constraint that forced it, so a later reviewer can overturn it knowingly.
 
 | Layer | Choice | Why |
 |---|---|---|
-| Generator | **Astro 6.4.8**, `output: 'static'` | Ships zero JS by default; every name is real HTML at build time. The reference site already proves this shape at 1,000+ pages. |
+| Generator | **Astro 7.5.3**, `output: 'static'` | Ships zero JS by default; every name is real HTML at build time. The reference site already proves this shape at 1,000+ pages. |
 | Styling | **One hand-written CSS file**, `src/styles/pothi.css` | The design is 300 lines of tokens and components. Tailwind would add a second vocabulary for no gain. |
 | JS | Vanilla, `<script>` islands only | Theme toggle, search filter, mobile menu. No framework, no hydration. |
 | Content | **Astro content collection** over `output_names/*.md` at build | Markdown stays the source of truth and stays out of the published output. |
 | Search | Custom normalized index, built at build time | A diacritic-insensitive match is a hard requirement; no off-the-shelf static search does it well. §4. |
 | Fonts | Self-hosted WOFF2, subset | Reference used Google Fonts; self-hosting removes a third-party round trip and the FOIT. |
 | Deploy | **Cloudflare Pages, Git integration** | A push to `main` builds `dist/` from the committed JSON. |
-| Node | 22 LTS | Astro 6 baseline. |
+| Node | 22 LTS, pinned in `.node-version` | Astro 7 needs 22.23.4 or newer; Cloudflare Pages reads the file. |
 
 **Rejected:** Next/Nuxt (client JS for a text site), Hugo (no content-collection
 ergonomics for 1,000 structured entries), a prebuilt single-page bundle (one

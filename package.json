@@ -12,6 +12,6 @@
     "check": "node scripts/check-data.mjs && astro build && node scripts/check-links.mjs"
   },
   "dependencies": {
-    "astro": "^6.1.4"
+    "astro": "^7.5.3"
   }
 }
