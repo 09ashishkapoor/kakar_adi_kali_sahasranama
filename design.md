@@ -222,8 +222,8 @@ the hub, and the mobile index.
 **Colophon** — closing block: dedication, credit, iframe-free link list,
 version + date, `--rule` top hairline.
 
-**Night toggle** — text button, `○ Night` / `● Day`, `aria-pressed`, 44×44 tap
-target. Required on every template.
+**Night toggle** — icon and label naming where it leads: moon + `Night` by day,
+sun + `Day` by night. Follows `data-theme` in CSS. 44px tall tap target. Required on every template.
 
 ---
 
@@ -287,8 +287,8 @@ Phone is the primary surface, not the degraded one.
 - Sticky running head is 56px tall, with `padding-top: env(safe-area-inset-top)`.
 - Frontispiece is `100vw` wide, `min(52vh, 460px)` tall on phone, so the title
   stays close to the fold.
-- Below 400px the running head keeps three nav links (Names, The book, About);
-  the rest live in the colophon, and the nav row scrolls rather than clipping.
+- The running head keeps all four nav links down to 320px; the nav row scrolls
+  rather than clipping.
 - Search input is `type="search"`, `enterkeyhint="search"`, 16px minimum font
   size to stop iOS zoom.
 - `prefers-reduced-motion: reduce` disables the only transitions (border, color).
@@ -303,7 +303,8 @@ Phone is the primary surface, not the degraded one.
 - `:focus-visible` = 2px cinnabar outline, 2px offset. Never removed.
 - Skip link first in DOM.
 - The name list uses `<ol>` semantics; the index rows are links, not divs.
-- Night toggle exposes `aria-pressed` and a live label.
+- Night toggle is named for its action ("Switch to night reading"); no `aria-pressed`,
+  which would contradict a label that changes.
 - Devanagari carries `lang="sa"`; Latin carries `lang="en"`.
 
 ---

@@ -3,7 +3,7 @@
 Project instructions for AI coding agents. Loaded automatically at the start of
 every session. Keep it accurate, short, and free of private data.
 
-**Last updated:** 2026-12-02
+**Last updated:** 2026-12-23
 
 ---
 
@@ -87,8 +87,8 @@ which is committed and public; the website is generated from that JSON into
 - Copying by readers is expected and accepted: the text is public once the site
   is. Do not add right-click blocking, text selection tricks or image-only text.
 - **1,000 positions, 1,000 pages.** 31 English titles repeat across 34 extra
-  positions (`kali` at 2, 551, 588); 5 are exact duplicates — 4 differ in
-  Sanskrit form and 22 in meaning. Every position has its own `NNNN-slug` page
+  positions (`kali` at 2, 551, 588); 5 are exact duplicates; 26 differ in
+  meaning, 4 of those in Sanskrit form too. Every position has its own `NNNN-slug` page
   and cross-links the other positions of the same title.
 - **The Markdown is the book manuscript; `src/data/names.json` is the public
   build input.** `output_names/` is local-only and never committed; the generated

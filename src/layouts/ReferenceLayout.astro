@@ -66,12 +66,45 @@ const ogImageAlt = 'Four-armed murti of Maa Kali, red-lit against black';
 		<link rel="preload" href="/fonts/crimson-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
 
 		<script is:inline>
+			// One owner for the reading theme. Runs before first paint; the toggle's
+			// icon and label follow data-theme in CSS, so nothing flashes.
 			(function () {
-				try {
-					var t = localStorage.getItem('kks-theme');
-					if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
-					if (t === 'night') document.documentElement.dataset.theme = 'night';
-				} catch (e) {}
+				var root = document.documentElement;
+				var systemNight = window.matchMedia('(prefers-color-scheme: dark)');
+				var metas = document.querySelectorAll('meta[name="theme-color"]');
+				var colors = { day: metas[0].content, night: metas[1].content };
+
+				function show(theme) {
+					if (theme === 'night') root.dataset.theme = 'night';
+					else delete root.dataset.theme;
+					metas.forEach(function (meta) {
+						meta.content = colors[theme];
+					});
+				}
+				function restore() {
+					var saved = null;
+					try {
+						saved = localStorage.getItem('kks-theme');
+					} catch (e) {}
+					if (saved !== 'night' && saved !== 'day') saved = systemNight.matches ? 'night' : 'day';
+					show(saved);
+				}
+
+				restore();
+				systemNight.addEventListener('change', restore);
+				// Another tab changed it, or Back restored a frozen copy of this page.
+				window.addEventListener('storage', restore);
+				window.addEventListener('pageshow', function (event) {
+					if (event.persisted) restore();
+				});
+				document.addEventListener('click', function (event) {
+					if (!event.target.closest('[data-theme-toggle]')) return;
+					var next = root.dataset.theme === 'night' ? 'day' : 'night';
+					show(next);
+					try {
+						localStorage.setItem('kks-theme', next);
+					} catch (e) {}
+				});
 			})();
 		</script>
 
@@ -86,30 +119,5 @@ const ogImageAlt = 'Four-armed murti of Maa Kali, red-lit against black';
 		</main>
 
 		<Colophon />
-
-		<script is:inline>
-			(function () {
-				var root = document.documentElement;
-				var btn = document.querySelector('[data-theme-toggle]');
-				if (!btn) return;
-				var label = btn.querySelector('.lbl');
-				function sync() {
-					var night = root.dataset.theme === 'night';
-					btn.setAttribute('aria-pressed', night ? 'true' : 'false');
-					if (label) label.textContent = night ? 'Day' : 'Night';
-					btn.setAttribute('aria-label', night ? 'Switch to day reading' : 'Switch to night reading');
-				}
-				sync();
-				btn.addEventListener('click', function () {
-					var night = root.dataset.theme === 'night';
-					if (night) delete root.dataset.theme;
-					else root.dataset.theme = 'night';
-					try {
-						localStorage.setItem('kks-theme', night ? 'day' : 'night');
-					} catch (e) {}
-					sync();
-				});
-			})();
-		</script>
 	</body>
 </html>

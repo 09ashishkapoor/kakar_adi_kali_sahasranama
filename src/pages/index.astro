@@ -1,7 +1,7 @@
 ---
 import ReferenceLayout from '../layouts/ReferenceLayout.astro';
 import { getContent } from '../lib/names.js';
-import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, IMAGE_CREDIT } from '../lib/site.js';
+import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION } from '../lib/site.js';
 
 const { ranges, pages, total } = getContent();
 const opening = ranges[0].entries.slice(0, 11);
@@ -10,6 +10,7 @@ const specimen = pages[0];
 const schema = {
 	'@context': 'https://schema.org',
 	'@type': 'WebSite',
+	'@id': `${SITE_URL}/#website`,
 	name: SITE_NAME,
 	alternateName: ['Kakaradi Kali Sahasranama', 'Kakaradi Kali Sahasranama Stotram'],
 	url: `${SITE_URL}/`,
@@ -216,11 +217,11 @@ const schema = {
 					</li>
 					<li>
 						<h3>Discovery</h3>
-						<p>Names repeat and echo. The index shows every position a name occupies.</p>
+						<p>Names repeat and echo. Each name page links to every other position of the same title.</p>
 					</li>
 					<li>
 						<h3>Availability</h3>
-						<p>No network after first load, no account, no app. Print it if you prefer paper.</p>
+						<p>No account and no app. Download the PDF to read offline, or print it if you prefer paper.</p>
 					</li>
 				</ul>
 			</div>

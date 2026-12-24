@@ -81,6 +81,10 @@ const schema = {
 
 	<script>
 		import { wireSearch } from '../../scripts/search.js';
-		wireSearch(document.getElementById('jump'), document.getElementById('hits'), document.getElementById('jump-count'), 10);
+		// The WebSite schema advertises /names/?q=… as the site search.
+		const query = new URLSearchParams(location.search).get('q');
+		const input = document.getElementById('jump');
+		if (query) input.value = query;
+		wireSearch(input, document.getElementById('hits'), document.getElementById('jump-count'), 10);
 	</script>
 </ReferenceLayout>
