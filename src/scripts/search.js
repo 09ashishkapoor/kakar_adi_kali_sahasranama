@@ -1,3 +1,4 @@
+import { rankRows } from '../lib/rank.js';
 import { fold } from '../lib/text.js';
 
 /**
@@ -70,7 +71,7 @@ export function wireSearch(input, hitsNode, countNode, limit = 8) {
 		// The query changed while the index was loading.
 		if (ticket !== latest) return;
 
-		const matches = all.filter((row) => row.f.includes(q));
+		const matches = rankRows(all, q);
 		const shown = matches.slice(0, limit);
 		const message =
 			matches.length === 0

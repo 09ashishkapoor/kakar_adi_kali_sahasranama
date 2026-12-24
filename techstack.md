@@ -121,6 +121,10 @@ Measured: 1,000 rows, 428 KB raw, **80 KB gzipped**. Served with
 `max-age=3600, stale-while-revalidate=86400` and fetched only on first focus or
 keystroke — never on page load.
 
+Ranking (`src/lib/rank.js`): exact name, exact alternate spelling, name that starts
+with the query, name that contains it, then the meaning. Closer (shorter) names come
+first within a group, then recitation order.
+
 Behaviour: filter the visible name list as you type (no page reload), `Enter`
 opens the first hit, `Escape` clears. Results highlight the matched substring.
 
