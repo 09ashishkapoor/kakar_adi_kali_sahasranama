@@ -119,5 +119,16 @@ const ogImageAlt = 'Four-armed murti of Maa Kali, red-lit against black';
 		</main>
 
 		<Colophon />
+
+		{import.meta.env.PROD && (
+			<script is:inline>
+				// Offline reading. Skipped when the reader has asked to save data.
+				if ('serviceWorker' in navigator && !(navigator.connection && navigator.connection.saveData)) {
+					window.addEventListener('load', function () {
+						navigator.serviceWorker.register('/sw.js').catch(function () {});
+					});
+				}
+			</script>
+		)}
 	</body>
 </html>

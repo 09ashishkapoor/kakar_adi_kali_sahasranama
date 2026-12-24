@@ -414,6 +414,8 @@ article,
 .landing-section > div { max-width: 66ch; }
 .landing-section > ul,
 .landing-section > ol { padding-left: 20px; margin: 0 0 16px; }
+/* The contents list is not a bulleted one. */
+.landing-section > .range-list { padding-left: 0; max-width: none; }
 .landing-section > ul li,
 .landing-section > ol li { font-size: 18px; line-height: 1.72; color: var(--ink-2); margin-bottom: 8px; }
 .landing-section > ul li strong,

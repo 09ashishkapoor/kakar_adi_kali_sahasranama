@@ -1,0 +1,53 @@
+---
+import ReferenceLayout from '../../layouts/ReferenceLayout.astro';
+import { getContent } from '../../lib/names.js';
+
+const { ranges } = getContent();
+const title = 'You are offline';
+const description = 'This page has not been saved on your device. The full list of names is still available offline.';
+---
+
+<ReferenceLayout title={`${title} | Kakar Adi Kali Sahasranama`} description={description} canonical="/offline/" robots="noindex,follow">
+	<div class="page">
+		<div class="narrow">
+			<p class="page-kicker">No connection</p>
+			<h1>You are offline</h1>
+			<div class="prose">
+				<p>
+					This page has not been saved on your device yet. All 1,000 names, with their one-line meanings, are
+					saved and open without a connection.
+				</p>
+				<p id="offline-set" hidden>The name you asked for is in <a class="u" href="/names/"></a>.</p>
+			</div>
+
+			<section class="landing-section" aria-labelledby="sets">
+				<h2 class="sec" id="sets"><span lang="sa">मार्ग</span> Ten sets of one hundred</h2>
+				<ul class="range-list">
+					{ranges.map((range) => (
+						<li>
+							<a class="tl" href={`/names/${range.slug}/`} data-start={range.start}>
+								<span class="t">{range.start}–{range.end}</span>
+								<span class="d"></span>
+								<span class="p">{range.first.title} … {range.last.title}</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		</div>
+	</div>
+
+	<script>
+		// Shown in place of the page that failed, so the address still names it.
+		const position = Number(location.pathname.match(/^\/names\/(\d{4})-/)?.[1]);
+		const start = Math.floor((position - 1) / 100) * 100 + 1;
+		const set = document.querySelector<HTMLAnchorElement>(`[data-start="${start}"]`);
+		const note = document.getElementById('offline-set');
+		const link = note?.querySelector('a');
+		if (set && note && link) {
+			link.href = set.href;
+			link.textContent = `names ${start}–${start + 99}`;
+			note.hidden = false;
+		}
+	</script>
+</ReferenceLayout>

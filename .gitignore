@@ -116,3 +116,7 @@ desktop.ini
 .idea/
 .vscode/
 *.sublime-workspace
+
+# Browser test output
+test-results/
+playwright-report/

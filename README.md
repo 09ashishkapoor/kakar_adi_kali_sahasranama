@@ -11,6 +11,8 @@ elaboration.
 |---|---|
 | `src/` | Astro pages, components, styles, the parser and the committed JSON build input |
 | `scripts/check-links.mjs` | Post-build guard: broken links and forbidden file types |
+| `scripts/post-build.mjs` | Writes the script policy and the offline service worker into `dist/` |
+| `tests/` | Browser tests: pages, headers, theme, search and offline reading |
 | `scripts/build-data.mjs` | Exports `output_names/` to `src/data/names.json` |
 | `scripts/check-data.mjs` | Fails if the JSON snapshot drifts from the Markdown |
 | `src/data/names.json` | 1,000 parsed entries; committed, public, and read by the build |
@@ -27,8 +29,9 @@ elaboration.
 
 Live at [kakaradikalisahasranama.com](https://kakaradikalisahasranama.com);
 `www` 301s to the apex and HSTS is enabled. `npm run dev` serves it locally;
-`npm run build` produces 1,024 static pages in `dist/`; `npm run check` verifies
-the JSON snapshot, links and file types. The deploy is Git integration: a push
+`npm run build` produces 1,025 static pages in `dist/`; `npm run check` verifies
+the JSON snapshot, links and file types, and `npm test` runs the browser tests.
+GitHub Actions runs both on every push. The deploy is Git integration: a push
 to `main` builds `dist/`, and publishing still needs the owner's approval each
 time.
 

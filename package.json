@@ -9,9 +9,13 @@
     "preview": "astro preview",
     "data:build": "node scripts/build-data.mjs",
     "data:check": "node scripts/check-data.mjs",
-    "check": "node scripts/check-data.mjs && astro build && node scripts/check-links.mjs"
+    "check": "node scripts/check-data.mjs && astro build && node scripts/check-links.mjs",
+    "test": "playwright test"
   },
   "dependencies": {
     "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
   }
 }

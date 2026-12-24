@@ -15,6 +15,8 @@ constraint that forced it, so a later reviewer can overturn it knowingly.
 | Content | **Astro content collection** over `output_names/*.md` at build | Markdown stays the source of truth and stays out of the published output. |
 | Search | Custom normalized index, built at build time | A diacritic-insensitive match is a hard requirement; no off-the-shelf static search does it well. §4. |
 | Fonts | Self-hosted WOFF2, subset | Reference used Google Fonts; self-hosting removes a third-party round trip and the FOIT. |
+| Offline | Hand-written service worker, `src/offline/sw.js` | All 1,000 names with meanings are about 110 KB gzipped, so the whole recitation can be saved. |
+| Tests | Playwright | Real browser, real headers, run on every push. |
 | Deploy | **Cloudflare Pages, Git integration** | A push to `main` builds `dist/` from the committed JSON. |
 | Node | 22 LTS, pinned in `.node-version` | Astro 7 needs 22.23.4 or newer; Cloudflare Pages reads the file. |
 
@@ -209,7 +211,7 @@ not an aspiration.
 ```bash
 npm install
 npm run dev      # dev server with hot reload
-npm run build    # parses output_names/ → dist/, 1,024 pages in ~5–10 s
+npm run build    # parses output_names/ → dist/, 1,025 pages in ~5–10 s
 npm run preview  # serves dist/
 npm run check    # build + scripts/check-links.mjs
 ```
