@@ -26,9 +26,12 @@ jobs:
       - run: npm ci
       - name: Data, build and links
         run: npm run check
-      - run: npx playwright install --with-deps chromium
+      # The runner image ships Chrome; downloading a browser here has hung before.
       - name: Browser tests
         run: npm test
+        timeout-minutes: 5
+        env:
+          PW_CHANNEL: chrome
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
