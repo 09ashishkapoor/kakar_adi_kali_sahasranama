@@ -35,6 +35,11 @@ test('the text stays readable after the connection is gone', async ({ page }) =>
 	await page.goto(`${url}/names/?q=karini`);
 	await expect(page.locator('#hits .n').first()).toHaveText('396');
 
+	await page.goto(`${url}/recite/?name=551`);
+	await expect(page.locator('#r-name')).toHaveText('काली');
+	await page.locator('#r-next').click();
+	await expect(page.locator('#r-count')).toHaveText('Name 552 of 1,000');
+
 	await page.goto(`${url}/names/0396-karini/`);
 	await expect(heading).toHaveText('You are offline');
 	await expect(page.locator('#offline-set a')).toHaveAttribute('href', /\/names\/301-400\/$/);

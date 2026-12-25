@@ -1,0 +1,36 @@
+---
+import ReferenceLayout from '../../layouts/ReferenceLayout.astro';
+
+const title = 'Saved names';
+const description = 'The names you have saved on this device.';
+---
+
+<ReferenceLayout title={`${title} | Kakar Adi Kali Sahasranama`} description={description} canonical="/saved/" robots="noindex,follow">
+	<div class="page">
+		<div class="narrow">
+			<nav class="breadcrumbs" aria-label="Breadcrumb">
+				<ol>
+					<li><a href="/">Home</a></li>
+					<li><a href="/names/">Names</a></li>
+					<li aria-current="page">Saved names</li>
+				</ol>
+			</nav>
+			<p class="page-kicker" id="saved-count">Kept on this device</p>
+			<h1>Saved names</h1>
+			<div class="prose">
+				<p>
+					Names you save are kept in this browser, on this device only. Clearing the browser’s site data removes them.
+				</p>
+				<p id="saved-empty" hidden>
+					Nothing is saved yet. Open <a class="u" href="/names/">any name</a> and choose “Save name”.
+				</p>
+				<noscript><p>Saving names needs JavaScript.</p></noscript>
+			</div>
+			<p class="reader-status" id="saved-status" role="status"></p>
+			<ol class="index-list saved-list" id="saved-list"></ol>
+		</div>
+	</div>
+	<script>
+		import '../../scripts/saved.js';
+	</script>
+</ReferenceLayout>

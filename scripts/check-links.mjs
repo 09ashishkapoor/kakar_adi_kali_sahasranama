@@ -41,6 +41,8 @@ for (const file of files) {
 let links = 0;
 for (const file of files.filter((f) => f.endsWith('.html'))) {
 	const html = readFileSync(file, 'utf8');
+	const image = html.match(/property="og:image" content="https?:\/\/[^/"]+(\/[^"]+)"/)?.[1];
+	if (image && !existsSync(join(DIST, image))) problems.push(`missing share image ${image} in ${file.slice(DIST.length + 1)}`);
 	for (const href of html.matchAll(/href="(\/[^"#?]*)"/g)) {
 		const target = href[1];
 		links++;

@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getContent } from '../src/lib/names.js';
+import { writeShareImages } from './share-images.mjs';
 
 const HASHES = '{inline-script-hashes}';
 
@@ -31,7 +32,10 @@ function writeServiceWorker(dist) {
 		'/',
 		'/names/',
 		...getContent().ranges.map((range) => `/names/${range.slug}/`),
+		'/recite/',
+		'/saved/',
 		'/offline/',
+		...getContent().ranges.map((range) => `/data/${range.slug}.json`),
 		'/search-index.json',
 	];
 	const list = (dir) => readdirSync(join(dist, dir)).sort().map((name) => `/${dir}/${name}`);
@@ -55,10 +59,11 @@ export default function postBuild() {
 	return {
 		name: 'post-build',
 		hooks: {
-			'astro:build:done': ({ dir }) => {
+			'astro:build:done': async ({ dir }) => {
 				const dist = fileURLToPath(dir);
 				writeHeaders(dist);
 				writeServiceWorker(dist);
+				await writeShareImages(getContent().pages, join(dist, 'og'));
 			},
 		},
 	};

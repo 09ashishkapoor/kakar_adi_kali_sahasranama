@@ -1,7 +1,7 @@
 /**
  * Offline reading. scripts/post-build.mjs fills in the placeholders and writes
- * dist/sw.js. Saved on the first visit: the reader, the index, all ten sets and
- * the search index. Name pages are saved as they are opened.
+ * dist/sw.js. Saved on the first visit: the reader, the index, all ten sets, the
+ * recitation page, saved names and the search index. Name pages are saved as they are opened.
  *
  * Pages are network-first, so a correction is never hidden behind an old copy.
  */
@@ -99,6 +99,7 @@ self.addEventListener('fetch', (event) => {
 		event.respondWith(assetFirstFromCache(event, url.pathname));
 	} else if (
 		(request.mode === 'navigate' && !url.pathname.startsWith('/downloads/')) ||
+		url.pathname.startsWith('/data/') ||
 		url.pathname === '/search-index.json'
 	) {
 		event.respondWith(pageFirstFromNetwork(event, url.pathname));

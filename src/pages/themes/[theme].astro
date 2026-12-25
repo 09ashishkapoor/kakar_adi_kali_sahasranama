@@ -1,0 +1,81 @@
+---
+import ReferenceLayout from '../../layouts/ReferenceLayout.astro';
+import { SITE_URL } from '../../lib/site.js';
+import { getThemes } from '../../lib/themes.js';
+
+export function getStaticPaths() {
+	const themes = getThemes();
+	return themes.map((theme, i) => ({
+		params: { theme: theme.slug },
+		props: { theme, previous: themes[i - 1] ?? null, next: themes[i + 1] ?? null },
+	}));
+}
+
+const { theme, previous, next } = Astro.props;
+const { entries } = theme;
+const canonical = `/themes/${theme.slug}/`;
+const title = `${theme.title} — names of Maa Kali by theme`;
+const description = `${entries.length} names from the Kakar Adi Kali Sahasranama. ${theme.about}`;
+
+const schema = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'BreadcrumbList',
+			itemListElement: [
+				{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+				{ '@type': 'ListItem', position: 2, name: 'Themes', item: `${SITE_URL}/themes/` },
+				{ '@type': 'ListItem', position: 3, name: theme.title, item: `${SITE_URL}${canonical}` },
+			],
+		},
+		{ '@type': 'CollectionPage', name: title, url: `${SITE_URL}${canonical}`, description, inLanguage: 'en' },
+	],
+};
+---
+
+<ReferenceLayout title={title} description={description} canonical={canonical} schema={schema}>
+	<div class="page">
+		<div class="narrow">
+			<nav class="breadcrumbs" aria-label="Breadcrumb">
+				<ol>
+					<li><a href="/">Home</a></li>
+					<li><a href="/themes/">Themes</a></li>
+					<li aria-current="page">{theme.title}</li>
+				</ol>
+			</nav>
+			<p class="page-kicker">Theme · {entries.length} names</p>
+			<h1>{theme.title}</h1>
+			<div class="prose"><p>{theme.about}</p></div>
+
+			<div class="index-cols theme-names">
+				<ol class="index-list">
+					{entries.map((entry) => (
+						<li>
+							<a class="nrow" href={`/names/${entry.slug}/`}>
+								<span class="no">{entry.position}</span>
+								<span>
+									<span class="dev" lang="sa">{entry.devanagari}</span>
+									<span class="iast">{entry.iast}</span>
+									<span class="one">{entry.meaning}</span>
+								</span>
+							</a>
+						</li>
+					))}
+				</ol>
+			</div>
+
+			<nav class="pager theme-pager" aria-label="Previous and next theme">
+				{previous ? (
+					<a href={`/themes/${previous.slug}/`} rel="prev"><span class="lab">Previous theme</span>{previous.title}</a>
+				) : (
+					<span></span>
+				)}
+				{next ? (
+					<a href={`/themes/${next.slug}/`} rel="next"><span class="lab">Next theme</span>{next.title}</a>
+				) : (
+					<span></span>
+				)}
+			</nav>
+		</div>
+	</div>
+</ReferenceLayout>

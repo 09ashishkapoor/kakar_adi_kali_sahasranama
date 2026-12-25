@@ -1,0 +1,110 @@
+---
+import ReferenceLayout from '../../layouts/ReferenceLayout.astro';
+import { getContent } from '../../lib/names.js';
+import { DAILY, TOTAL } from '../../lib/place.js';
+import { SITE_URL } from '../../lib/site.js';
+
+const { entries, ranges } = getContent();
+const first = entries[0];
+
+const title = 'Recite the 1,000 names — Kakar Adi Kali Sahasranama';
+const description =
+	'Recite the Kakar Adi Kali Sahasranama one name at a time, in large Devanagari with IAST and meaning. The page keeps your place, and can set a daily reading.';
+
+const schema = {
+	'@context': 'https://schema.org',
+	'@type': 'WebPage',
+	name: title,
+	url: `${SITE_URL}/recite/`,
+	description,
+	inLanguage: 'en',
+};
+---
+
+<ReferenceLayout title={title} description={description} canonical="/recite/" schema={schema}>
+	<section class="recite" id="recite" aria-label="Recitation">
+		<div class="recite-top">
+			<span id="r-count">Name 1 of 1,000</span>
+			<span id="r-today" hidden></span>
+		</div>
+		<div class="recite-line" aria-hidden="true"><i id="r-line"></i></div>
+
+		<div class="recite-page" id="r-page">
+			<div id="r-text" aria-live="polite" aria-atomic="true">
+				<h1 class="recite-name" id="r-name" lang="sa">{first.devanagari}</h1>
+				<p class="recite-iast" id="r-iast">{first.iast}</p>
+				<p class="recite-meaning" id="r-meaning">{first.meaning}</p>
+			</div>
+			<p class="recite-hint needs-js" id="r-hint">Tap the page, swipe, or press the space bar for the next name.</p>
+			<noscript>
+				<p class="recite-hint">
+					This page needs JavaScript to turn the names. You can also recite from the <a href="/names/1-100/">first hundred names</a>.
+				</p>
+			</noscript>
+		</div>
+
+		<p class="recite-status" id="r-status" role="status"></p>
+
+		<div class="recite-turn needs-js">
+			<button class="btn-line" type="button" id="r-previous">Previous</button>
+			<button class="btn-line is-main" type="button" id="r-next">Next</button>
+		</div>
+		<div class="actions recite-tools needs-js" id="r-tools">
+			<button type="button" id="r-toggle">Hide meaning</button>
+			<button type="button" id="r-save">Save name</button>
+			<a id="r-open" href={`/names/${first.slug}/`}>Open full page</a>
+		</div>
+	</section>
+
+	<div class="page">
+		<div class="narrow recite-settings needs-js">
+			<section aria-labelledby="your-reading">
+				<h2 class="sec" id="your-reading"><span lang="sa">पाठ</span> Your reading</h2>
+				<p>Your place is kept on this device, so you can stop at any name and carry on later.</p>
+				<div class="recite-forms">
+					<form id="r-go">
+						<label for="r-number">Go to name</label>
+						<span class="field">
+							<input id="r-number" type="number" inputmode="numeric" min="1" max={TOTAL} required placeholder="1–1000" />
+							<button class="btn-line" type="submit">Go</button>
+						</span>
+					</form>
+					<div>
+						<label for="r-daily">Daily reading</label>
+						<span class="field">
+							<select id="r-daily">
+								<option value="0">No daily reading</option>
+								{DAILY.map((per) => (
+									<option value={per}>{per} names a day, {Math.ceil(TOTAL / per)} days</option>
+								))}
+							</select>
+						</span>
+					</div>
+				</div>
+				<p class="recite-note">
+					A daily reading starts from your current name. If you miss a day, it simply carries on from where you stopped.
+				</p>
+			</section>
+		</div>
+		<div class="narrow">
+			<section aria-labelledby="recite-sets">
+				<h2 class="sec" id="recite-sets"><span lang="sa">मार्ग</span> Begin at a set</h2>
+				<ul class="range-list">
+					{ranges.map((range) => (
+						<li>
+							<a class="tl" href={`/recite/?name=${range.start}`}>
+								<span class="t">{range.start}–{range.end}</span>
+								<span class="d"></span>
+								<span class="p">{range.first.title} … {range.last.title}</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		</div>
+	</div>
+
+	<script>
+		import '../../scripts/recite.js';
+	</script>
+</ReferenceLayout>

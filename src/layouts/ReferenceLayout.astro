@@ -15,12 +15,14 @@ const {
 	prevUrl = null,
 	nextUrl = null,
 	bodyClass = '',
+	shareImage = OG_IMAGE,
+	shareImageAlt = 'Four-armed murti of Maa Kali, red-lit against black',
 } = Astro.props;
 
 const fullTitle = title;
 const canonicalUrl = /^https?:\/\//i.test(canonical) ? canonical : `${SITE_URL}${canonical}`;
-const ogImage = `${SITE_URL}${OG_IMAGE}`;
-const ogImageAlt = 'Four-armed murti of Maa Kali, red-lit against black';
+const ogImage = `${SITE_URL}${shareImage}`;
+const ogImageType = shareImage.endsWith('.png') ? 'image/png' : 'image/jpeg';
 ---
 
 <!doctype html>
@@ -43,17 +45,17 @@ const ogImageAlt = 'Four-armed murti of Maa Kali, red-lit against black';
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:image" content={ogImage} />
-		<meta property="og:image:type" content="image/jpeg" />
+		<meta property="og:image:type" content={ogImageType} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
-		<meta property="og:image:alt" content={ogImageAlt} />
+		<meta property="og:image:alt" content={shareImageAlt} />
 		<meta property="og:site_name" content={SITE_NAME} />
 		<meta property="og:locale" content="en_US" />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={fullTitle} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImage} />
-		<meta name="twitter:image:alt" content={ogImageAlt} />
+		<meta name="twitter:image:alt" content={shareImageAlt} />
 
 		<link rel="icon" href="/favicon.ico" sizes="any" />
 		<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png" />
@@ -70,6 +72,7 @@ const ogImageAlt = 'Four-armed murti of Maa Kali, red-lit against black';
 			// icon and label follow data-theme in CSS, so nothing flashes.
 			(function () {
 				var root = document.documentElement;
+				root.classList.add('js'); // shows the controls that need scripts
 				var systemNight = window.matchMedia('(prefers-color-scheme: dark)');
 				var metas = document.querySelectorAll('meta[name="theme-color"]');
 				var colors = { day: metas[0].content, night: metas[1].content };

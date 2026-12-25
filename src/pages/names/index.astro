@@ -2,8 +2,10 @@
 import ReferenceLayout from '../../layouts/ReferenceLayout.astro';
 import { getContent } from '../../lib/names.js';
 import { SITE_URL } from '../../lib/site.js';
+import { getThemes } from '../../lib/themes.js';
 
 const { ranges, total, pages } = getContent();
+const themes = getThemes();
 
 const title = 'All 1,000 names — Kakar Adi Kali Sahasranama (Kakaradi) index';
 const description =
@@ -60,6 +62,24 @@ const schema = {
 					</li>
 				))}
 			</ul>
+
+			<section aria-labelledby="other-ways" style="margin-top: clamp(30px, 4vw, 48px);">
+				<h2 class="sec" id="other-ways"><span lang="sa">अन्य</span> Other ways to read</h2>
+				<ul class="range-list">
+					<li>
+						<a class="tl" href="/recite/"><span class="t">Recite</span><span class="d"></span><span class="p">One name at a time</span></a>
+						<div>Large Devanagari, your place kept, and a daily reading if you want one.</div>
+					</li>
+					<li>
+						<a class="tl" href="/themes/"><span class="t">Browse by theme</span><span class="d"></span><span class="p">{themes.length} themes</span></a>
+						<div>The lotus, time, compassion, seed sounds, sacred places and more.</div>
+					</li>
+					<li>
+						<a class="tl" href="/saved/"><span class="t">Saved names</span><span class="d"></span><span class="p">On this device</span></a>
+						<div>The names you have chosen to keep.</div>
+					</li>
+				</ul>
+			</section>
 
 			<section aria-labelledby="about-index" style="margin-top: clamp(30px, 4vw, 48px);">
 				<h2 class="sec" id="about-index"><span lang="sa">परिचय</span> About these pages</h2>

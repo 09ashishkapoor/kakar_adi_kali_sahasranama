@@ -71,8 +71,11 @@ const schema = {
 				beside them.
 			</p>
 
-			<a class="open" href="/names/">Open the book <span class="ar" aria-hidden="true">→</span></a>
-			<p class="small">Every name has Devanagari, IAST, alternate spellings and a meaning.</p>
+			<div class="cover-ways">
+				<a class="open" href="/names/">Open the book <span class="ar" aria-hidden="true">→</span></a>
+				<a class="open is-quiet" href="/recite/"><span id="recite-label">Recite the names</span> <span class="ar" aria-hidden="true">→</span></a>
+			</div>
+			<p class="small" id="recite-today">Every name has Devanagari, IAST, alternate spellings and a meaning.</p>
 		</div>
 	</section>
 
@@ -155,6 +158,24 @@ const schema = {
 		<div class="turn">
 			<a class="turn-link" href={`/names/${specimen.slug}/`}>Read the full page →</a>
 			<span class="mid">Every name opens like this</span>
+		</div>
+	</section>
+
+	<section class="daily" id="daily" aria-labelledby="daily-heading" hidden>
+		<div class="takeaway-inner">
+			<div>
+				<h2 id="daily-heading">Name of the day</h2>
+				<p class="h-sub" id="daily-date"></p>
+			</div>
+			<div>
+				<p class="daily-name" id="daily-name" lang="sa"></p>
+				<p class="page-iast" id="daily-iast"></p>
+				<p class="page-one" id="daily-meaning"></p>
+				<p class="takeaway-actions">
+					<a class="u" id="daily-link" href="/names/">Read the full page</a>
+					<span class="daily-position" id="daily-position"></span>
+				</p>
+			</div>
 		</div>
 	</section>
 
@@ -244,6 +265,7 @@ const schema = {
 	</section>
 
 	<script>
+		import '../scripts/home.js';
 		import { wireSearch } from '../scripts/search.js';
 		wireSearch(document.getElementById('jump'), document.getElementById('hits'), document.getElementById('jump-count'), 8);
 		wireSearch(document.getElementById('m-jump'), document.getElementById('m-hits'), document.getElementById('m-count'), 8);

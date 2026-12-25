@@ -1,0 +1,52 @@
+---
+import ReferenceLayout from '../../layouts/ReferenceLayout.astro';
+import { SITE_URL } from '../../lib/site.js';
+import { getThemes } from '../../lib/themes.js';
+
+const themes = getThemes();
+const title = 'Browse the 1,000 names by theme — Kakar Adi Kali Sahasranama';
+const description = `The names of the Kakar Adi Kali Sahasranama gathered into ${themes.length} themes: the lotus, time, compassion, the cremation ground, seed sounds, sacred places and more.`;
+
+const schema = {
+	'@context': 'https://schema.org',
+	'@type': 'CollectionPage',
+	name: title,
+	url: `${SITE_URL}/themes/`,
+	description,
+	inLanguage: 'en',
+};
+---
+
+<ReferenceLayout title={title} description={description} canonical="/themes/" schema={schema}>
+	<div class="page">
+		<div class="narrow">
+			<nav class="breadcrumbs" aria-label="Breadcrumb">
+				<ol>
+					<li><a href="/">Home</a></li>
+					<li><a href="/names/">Names</a></li>
+					<li aria-current="page">Themes</li>
+				</ol>
+			</nav>
+			<p class="page-kicker">{themes.length} themes</p>
+			<h1>Browse by theme</h1>
+			<div class="prose">
+				<p>
+					These themes are a reading aid made for this site. They are not a division found in the text, whose order
+					is fixed. A name can appear under several themes, and some names stand outside them all.
+				</p>
+			</div>
+			<ul class="range-list theme-list">
+				{themes.map((theme) => (
+					<li>
+						<a class="tl" href={`/themes/${theme.slug}/`}>
+							<span class="t">{theme.title}</span>
+							<span class="d"></span>
+							<span class="p">{theme.entries.length} names</span>
+						</a>
+						<div>{theme.about}</div>
+					</li>
+				))}
+			</ul>
+		</div>
+	</div>
+</ReferenceLayout>

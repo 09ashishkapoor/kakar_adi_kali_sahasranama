@@ -6,7 +6,7 @@ import { fold } from '../src/lib/text.js';
 const TEMPLATES = [
 	'/', '/names/', '/names/1-100/', '/names/0100-kanjadharini/', '/about/', '/sources/', '/privacy/', '/colophon/',
 	'/changelog/', '/kakaradi-kali-sahasranama/', '/kali-sahasranama-lyrics/', '/kali-sahasranama-benefits/',
-	'/kali-sahasranama-pdf/', '/the-book/', '/offline/', '/download/', '/no-such-page/',
+	'/kali-sahasranama-pdf/', '/the-book/', '/offline/', '/recite/', '/saved/', '/themes/', '/themes/desire-and-love/', '/names/1000-krimkrimhrimhrimhrumhumphatsvahamantrarupini/', '/download/', '/no-such-page/',
 ];
 
 const theme = (page) => page.evaluate(() => document.documentElement.dataset.theme ?? 'day');

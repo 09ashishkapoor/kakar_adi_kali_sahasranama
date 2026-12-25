@@ -25,3 +25,9 @@ export const slugify = (s) =>
 	fold(s)
 		.replace(/[^a-z0-9]+/g, '-')
 		.replace(/^-|-$/g, '');
+
+/** Size class for a Devanagari name set as a title. */
+export function nameSize(devanagari) {
+	const length = [...devanagari].length;
+	return length > 30 ? 'is-very-long' : length > 16 ? 'is-long' : '';
+}

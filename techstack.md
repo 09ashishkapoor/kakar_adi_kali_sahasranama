@@ -33,6 +33,11 @@ crawlable URL for 1,000 names — the exact failure this project must avoid).
 /names/                    hub — 10 ranges, contents list
 /names/1-100/ … /names/901-1000/     range index, 100 rows each
 /names/0001-krim/ …        one page per position (1,000)
+/recite/                   one name at a time; keeps the reader's place
+/themes/ and /themes/…/    32 hand-sorted themes
+/saved/                    names saved on this device (noindex)
+/data/1-100.json …         each set as JSON, for the scripts above
+/og/0001-krim.png …        share images, drawn at build time
 /about/  /sources/  /privacy/  /colophon/  /changelog/
 /404.html
 /sitemap.xml  /robots.txt  /llms.txt
@@ -211,7 +216,7 @@ not an aspiration.
 ```bash
 npm install
 npm run dev      # dev server with hot reload
-npm run build    # parses output_names/ → dist/, 1,025 pages in ~5–10 s
+npm run build    # parses output_names/ → dist/, 1,060 pages in ~10 s
 npm run preview  # serves dist/
 npm run check    # build + scripts/check-links.mjs
 ```
@@ -221,7 +226,7 @@ outside the allowlist, or any `private/`, `output_names/` or Markdown path that
 reached the output. Verified output: 1,017 files, 36,316 internal links, 0
 problems.
 
-No browser test suite yet. Visual checks were done with Playwright at 320, 360,
+`npm test` runs the browser tests in `tests/`. Visual checks were done with Playwright at 320, 360,
 390, 414, 768 and 1440 px.
 
 ---

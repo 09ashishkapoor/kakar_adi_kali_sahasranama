@@ -2,6 +2,8 @@
 import ReferenceLayout from '../../layouts/ReferenceLayout.astro';
 import { getContent } from '../../lib/names.js';
 import { SITE_URL, SITE_NAME } from '../../lib/site.js';
+import { nameSize } from '../../lib/text.js';
+import { themesOf } from '../../lib/themes.js';
 
 export function getStaticPaths() {
 	const { pages, ranges } = getContent();
@@ -21,9 +23,10 @@ export function getStaticPaths() {
 const { page, previous, next, nearby, range, siteUrl } = Astro.props;
 const position = page.position;
 const hasDescender = /[\u0941\u0942\u0943\u0944\u0962\u0963]/u.test(page.devanagari);
-const nameLength = [...page.devanagari].length;
-const isLongName = nameLength > 16;
-const isVeryLongName = nameLength > 30;
+const size = nameSize(page.devanagari);
+const isLongName = size !== '';
+const isVeryLongName = size === 'is-very-long';
+const themes = themesOf(position);
 
 const canonical = `/names/${page.slug}/`;
 const title = `${page.title} (${page.devanagari}) — Name ${position} of the Kakar Adi Kali Sahasranama`;
@@ -87,6 +90,8 @@ const nextUrl = next ? `/names/${next.slug}/` : null;
 	schema={schema}
 	prevUrl={prevUrl}
 	nextUrl={nextUrl}
+	shareImage={`/og/${page.slug}.png`}
+	shareImageAlt={`${page.devanagari}, ${page.iast}. ${page.meaning}`}
 >
 	<div class="page">
 		<div class="narrow">
@@ -111,6 +116,19 @@ const nextUrl = next ? `/names/${next.slug}/` : null;
 				lang="sa">{page.devanagari}</h1>
 			<p class:list={['iast-title', isLongName && 'is-long', isVeryLongName && 'is-very-long']}>{page.iast}</p>
 			<p class:list={['common-title', isLongName && 'is-long']}>Also written {page.title}</p>
+
+			<div
+				class="actions needs-js"
+				id="name-actions"
+				data-position={position}
+				data-text={`${page.devanagari} · ${page.iast}\n${page.meaning}`}
+			>
+				<button type="button" id="save-name">Save name</button>
+				<button type="button" id="share-name" hidden>Share</button>
+				<button type="button" id="copy-link">Copy link</button>
+				<a href={`/recite/?name=${position}`}>Recite from here</a>
+			</div>
+			<p class="action-status" id="action-status" role="status"></p>
 
 			<article class="sheet" aria-labelledby="what-means">
 				<span class="folio" aria-hidden="true">{position}</span>
@@ -169,6 +187,17 @@ const nextUrl = next ? `/names/${next.slug}/` : null;
 							. Each occurrence keeps its own Devanagari, IAST and meaning.
 						</p>
 					)}
+					{themes.length > 0 && (
+						<p class="entry-meta">
+							{themes.length === 1 ? 'Theme: ' : 'Themes: '}
+							{themes.map((theme, index) => (
+								<>
+									{index > 0 && ' · '}
+									<a href={`/themes/${theme.slug}/`}>{theme.title}</a>
+								</>
+							))}
+						</p>
+					)}
 				</section>
 
 				<nav class="pager" aria-label="Previous and next name" style="margin-top: clamp(34px, 4vw, 56px);">
@@ -212,4 +241,8 @@ const nextUrl = next ? `/names/${next.slug}/` : null;
 			</article>
 		</div>
 	</div>
+
+	<script>
+		import '../../scripts/name-actions.js';
+	</script>
 </ReferenceLayout>
