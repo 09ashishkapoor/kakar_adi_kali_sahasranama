@@ -45,7 +45,12 @@ test('swiping turns one page at a time', async ({ browser }) => {
 	await expect(count(page)).toHaveText('Name 11 of 1,000');
 	await swipe(100, 300);
 	await expect(count(page)).toHaveText('Name 10 of 1,000');
+	// The browser may leave out the click for a tap this soon after a swipe.
+	await page.waitForTimeout(150);
 	await page.touchscreen.tap(200, 300);
+	await expect(count(page)).toHaveText('Name 11 of 1,000');
+	// One tap is one page, even once a late click has had time to arrive.
+	await page.waitForTimeout(400);
 	await expect(count(page)).toHaveText('Name 11 of 1,000');
 	await context.close();
 });

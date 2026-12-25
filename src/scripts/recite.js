@@ -103,26 +103,32 @@ const back = () => state.place > 1 && update(previous(state));
 $('r-next').addEventListener('click', forward);
 $('r-previous').addEventListener('click', back);
 
+/* Touches are read directly: after a quick swipe, phone browsers can leave out
+   the click for the next tap. Mouse and assistive clicks arrive as clicks. */
+const TAP_MS = 500;
 let start = null;
-let swiped = false;
+let touchedAt = -Infinity;
 page.addEventListener('pointerdown', (event) => {
-	swiped = false;
-	start = event.isPrimary && event.button === 0 ? { x: event.clientX, y: event.clientY } : null;
+	const { clientX: x, clientY: y, timeStamp: time } = event;
+	start = event.isPrimary && event.pointerType !== 'mouse' ? { x, y, time } : null;
 });
 page.addEventListener('pointerup', (event) => {
 	if (!start || !event.isPrimary) return;
 	const across = event.clientX - start.x;
 	const down = event.clientY - start.y;
+	const held = event.timeStamp - start.time;
 	start = null;
-	if (event.pointerType === 'mouse' || Math.abs(across) < 40 || Math.abs(across) < Math.abs(down) * 1.5) return;
-	swiped = true;
-	if (across < 0) turn();
-	else back();
+	touchedAt = event.timeStamp;
+	if (event.target.closest('a')) return;
+	if (Math.abs(across) >= 40 && Math.abs(across) >= Math.abs(down) * 1.5) {
+		if (across < 0) turn();
+		else back();
+	} else if (Math.hypot(across, down) < 12 && held < TAP_MS && !String(getSelection())) turn();
 });
 page.addEventListener('pointercancel', () => (start = null));
 page.addEventListener('click', (event) => {
-	// A swipe, a link or selected text is not a tap.
-	if (swiped || event.target.closest('a, button') || String(getSelection())) return;
+	// Skip the click that belongs to a touch already handled, a link, or selected text.
+	if (event.timeStamp - touchedAt < 700 || event.target.closest('a') || String(getSelection())) return;
 	turn();
 });
 document.addEventListener('keydown', (event) => {
