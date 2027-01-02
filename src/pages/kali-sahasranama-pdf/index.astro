@@ -9,6 +9,9 @@ const description =
 
 const PDF = '/downloads/kakaradi-kali-sahasranama-1000-names.pdf';
 
+const FULL_EBOOK = 'https://files.jaikhyapaparampara.com/dl/kakarAdiKali_1000names_ebook_Final_V2.pdf';
+const EBOOKS_PAGE = 'https://jaikhyapaparampara.com/ebooks/#kakar-adi-kali-sahasranama';
+
 const schema = {
 	'@context': 'https://schema.org',
 	'@graph': [
@@ -64,6 +67,7 @@ const schema = {
 				<nav class="page-nav" aria-label="Page navigation">
 					<ul>
 						<li><a href="#download">Download the PDF</a></li>
+						<li><a href="#full-ebook">Get the full ebook</a></li>
 						<li><a href="#how-to-use">How to use it as a daily reading</a></li>
 						<li><a href="/names/">Read it online instead</a></li>
 					</ul>
@@ -82,6 +86,24 @@ const schema = {
 					The file holds the name list, the transliterations and the meanings on this site. It does not
 					reproduce the Sanskrit edition hosted by Sanskrit Documents — see
 					<a class="u" href="/sources/">sources</a>.
+				</p>
+			</section>
+
+			<section class="landing-section" id="full-ebook" aria-labelledby="full-ebook-heading">
+				<h2 class="sec" id="full-ebook-heading"><span lang="sa">ग्रन्थ</span> The full ebook</h2>
+				<p>
+					The complete designed book: every name in Devanagari and IAST with its meaning and its longer
+					reading, a table of contents and bookmarks.
+				</p>
+				<p class="pdf-cta">
+					<a class="pdf-button" href={FULL_EBOOK}>
+						Download the full ebook <span aria-hidden="true">↓</span>
+					</a>
+					<span class="pdf-meta">Second Digital Edition · 1,392 pages · 6 × 9 in · 21.7 MB · free to share</span>
+				</p>
+				<p class="panel-note">
+					Hosted by the parampara. More free books are on
+					<a class="u" href={EBOOKS_PAGE}>jaikhyapaparampara.com</a>.
 				</p>
 			</section>
 
